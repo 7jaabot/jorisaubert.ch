@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarifs · Joris Aubert</title>
+  <meta name="description" content="Tarifs clairs : premier échange et devis gratuits, petits travaux à l'heure, projets à prix fixe.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="https://jorisaubert.ch/en/pricing.html">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="side">
+      <div>
+        <a class="name" href="./">Joris Aubert</a>
+        <p class="role">Développeur indépendant</p>
+      </div>
+      <nav class="menu" aria-label="Menu">
+        <a href="./">Accueil</a>
+        <a href="exemples.html">Exemples</a>
+        <a href="tarifs.html" aria-current="page">Tarifs</a>
+        <a href="a-propos.html">À propos</a>
+      </nav>
+      <a class="btn" href="mailto:contact@jorisaubert.ch">Me contacter</a>
+      <div class="side-foot">
+        <a href="en/pricing.html" hreflang="en" lang="en">English</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <h1>Tarifs</h1>
+      <dl class="prices">
+        <div><dt>Premier échange et devis</dt><dd>gratuits</dd></div>
+        <div><dt>Petits travaux, à l'heure</dt><dd>CHF 90 / h pour les particuliers<br>CHF 110 / h pour les entreprises</dd></div>
+        <div><dt>Projets</dt><dd>prix fixe annoncé avant de commencer</dd></div>
+        <div><dt>Maintenance et hébergement</dt><dd>dès CHF 49 / mois, si vous le souhaitez</dd></div>
+      </dl>
+      <p>Pour un petit besoin, quelques heures suffisent souvent. Pour un projet, quelques repères : une automatisation simple dès CHF 600, une application sur mesure dès CHF 2 500.</p>
+      <section class="calc-wrap">
+        <h2>Ce qu'un outil vous fait gagner</h2>
+        <form class="calc" data-calc data-cur="CHF">
+          <label class="calc-row"><span>Temps passé sur la tâche</span>
+            <span class="calc-in"><input type="range" name="h" min="0.5" max="20" step="0.5" value="2"><output data-out="h">2 h / semaine</output></span></label>
+          <label class="calc-row"><span>Valeur d'une heure</span>
+            <span class="calc-in"><input type="number" name="r" min="0" max="1000" step="5" value="40" inputmode="decimal"> CHF</span></label>
+          <label class="calc-row"><span>Prix de l'outil</span>
+            <span class="calc-in"><input type="number" name="p" min="0" max="100000" step="50" value="800" inputmode="decimal"> CHF</span></label>
+          <div class="calc-out" aria-live="polite">
+            <p class="calc-big"><b data-out="year">CHF 3 680</b> par an</p>
+            <p class="calc-pay" data-out="pay">L'outil est remboursé en 12 semaines.</p>
+          </div>
+        </form>
+        <p class="muted">Estimation simple : 46 semaines de travail par an, l'outil fait la tâche à votre place.</p>
+      </section>
+      <p>Je travaille avec des outils d'IA : vous payez moins d'heures, et je vérifie tout ce que je livre.</p>
+      <p class="muted">Non soumis à la TVA. Pour les projets, acompte de 30 % à la commande.</p>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+:root {
+  --ink: #1a1a1a;
+  --muted: #6b6b6b;
+  --line: #ececec;
+  --accent: #0e6e8c;
+  --accent-dark: #0a5068;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: #fff;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  padding: 48px 28px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.name { font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; display: block; }
+.role { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.menu { display: flex; flex-direction: column; gap: 6px; }
+.menu a { color: var(--muted); text-decoration: none; font-size: 16px; }
+.menu a:hover { color: var(--ink); }
+.menu a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.side-foot { margin-top: auto; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.side-foot a { color: var(--muted); }
+
+/* Main */
+.main { padding: 72px 56px; max-width: 700px; }
+h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 16px; }
+h2 { font-size: 20px; margin: 40px 0 12px; }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p { margin: 0 0 16px; }
+.lead { font-size: 19px; color: var(--muted); }
+.muted { color: var(--muted); font-size: 15px; }
+.spaced { margin-top: 28px; }
+
+ul.plain { list-style: none; padding: 0; margin: 24px 0; }
+ul.plain li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+ul.plain li:last-child { border-bottom: 0; }
+
+ul.items { list-style: none; padding: 0; margin: 0; }
+ul.items li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+ul.items li:last-child { border-bottom: 0; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 8px;
+}
+.btn:hover { background: var(--accent-dark); color: #fff; }
+.side .btn { text-align: center; font-size: 15px; }
+
+.prices { margin: 24px 0; }
+.prices div { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.prices div:last-child { border-bottom: 0; }
+.prices dt { font-weight: 600; }
+.prices dd { margin: 0; text-align: right; color: var(--ink); }
+
+/* Calculateur de la page Tarifs (assets/site.js) ; masqué sans JavaScript */
+html:not(.js) .calc-wrap { display: none; }
+.calc { margin: 8px 0 12px; padding: 14px 22px 18px; border: 1px solid var(--line); border-radius: 14px; background: #f6f9fa; }
+.calc-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; padding: 7px 0; }
+.calc-in { display: flex; align-items: center; gap: 10px; }
+.calc input[type="range"] { width: 170px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.calc input[type="number"] {
+  width: 96px;
+  padding: 5px 8px;
+  font: inherit;
+  text-align: right;
+  border: 1px solid #cdd8dd;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.calc output { min-width: 104px; font-variant-numeric: tabular-nums; }
+.calc-out { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.calc-out p { margin: 0; }
+.calc-big { color: var(--muted); }
+.calc-big b { margin-right: 6px; font-size: 30px; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+.calc-pay { margin-top: 2px; }
+
+.photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 24px; display: block; }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .side {
+    position: static;
+    height: auto;
+    padding: 24px 22px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    gap: 14px;
+  }
+  .menu { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; }
+  .side .btn { align-self: flex-start; }
+  .side-foot { flex-direction: row; gap: 14px; margin-top: 0; }
+  .main { padding: 36px 22px 56px; }
+  h1 { font-size: 27px; }
+  .prices div { grid-template-columns: 1fr; gap: 2px; }
+  .prices dd { text-align: left; }
+  .calc { padding: 12px 16px 16px; }
+  .calc-row { grid-template-columns: 1fr; }
+  .calc input[type="range"] { flex: 1; width: auto; }
+  .calc-big b { font-size: 26px; }
+}
